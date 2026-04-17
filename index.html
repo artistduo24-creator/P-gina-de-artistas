@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artistas Colombianos</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#ff4d5a;
+  --secondary:#1c1c1c;
+  --accent:#ffc857;
+  --light:#f5f5f5;
+  --white:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:var(--light);
+  color:var(--secondary);
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://www.idt.gov.co/sites/default/files/styles/wide/public/2024-09/WhatsApp%20Image%202024-03-26%20at%204.23.45%20PM.jpeg?itok=xTY3JTc6') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:var(--white);
+  position:relative;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:3rem;
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:12px 25px;
+  border:none;
+  margin:5px;
+  cursor:pointer;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:white;
+}
+
+.btn-secondary{
+  background:transparent;
+  border:2px solid white;
+  color:white;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* SECTION */
+section{
+  padding:60px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+/* CARDS */
+.card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:.3s;
+}
+
+.card img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img{
+  transform: scale(1.08);
+}
+
+
+.card-content{
+  padding:15px;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* CATEGORIES */
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px;
+  text-align:center;
+}
+
+.category{
+  padding:20px;
+  background:white;
+  border-radius:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.category:hover{
+  background:var(--primary);
+  color:white;
+}
+
+/* ABOUT */
+.about{
+  text-align:center;
+  max-width:800px;
+  margin:auto;
+}
+
+/* CTA */
+.cta{
+  background:var(--primary);
+  color:white;
+  text-align:center;
+  border-radius:20px;
+  padding:40px;
+}
+
+/* BLOG */
+.blog img{
+  height:180px;
+}
+
+/* TESTIMONIOS */
+.testimonials{
+  display:flex;
+  overflow-x:auto;
+  gap:20px;
+}
+
+.testimonial{
+  min-width:250px;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  padding:40px 20px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+footer input{
+  padding:10px;
+  width:100%;
+  margin-top:10px;
+}
+
+footer button{
+  margin-top:10px;
+}
+
+/* SEARCH */
+.search-bar{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.search-bar input, .search-bar select{
+  padding:10px;
+  flex:1;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{
+    font-size:2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Descubre el talento artístico de Colombia</h1>
+    <button class="btn btn-primary">Explorar artistas</button>
+    <button class="btn btn-secondary">Únete como artista</button>
+  </div>
+</header>
+
+<!-- ARTISTAS DESTACADOS -->
+<section>
+  <h2>Artistas Destacados</h2>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Buscar artista...">
+    <select>
+      <option>Ciudad</option>
+      <option>Bogotá</option>
+      <option>Medellín</option>
+      <option>Cali</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="images/deiny.jpeg">
+      <div class="card-content">
+        <h3>Deiny Urbina</h3>
+        <p>Música</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/ana.jpeg">
+      <div class="card-content">
+        <h3>Ana Gómez</h3>
+        <p>Pintura</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/carlos.jpeg">
+      <div class="card-content">
+        <h3>Carlos Ruiz</h3>
+        <p>Danza</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section>
+  <h2>Explorar por Categorías</h2>
+  <div class="categories">
+    <div class="category">🎵 Música</div>
+    <div class="category">🎨 Artes Visuales</div>
+    <div class="category">💃 Danza</div>
+    <div class="category">🎭 Teatro</div>
+    <div class="category">📸 Fotografía</div>
+    <div class="category">🖌️ Diseño</div>
+    <div class="category">🎥 Video</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <h2>Sobre el Proyecto</h2>
+  <p>
+    Esta plataforma nace para visibilizar el talento emergente colombiano,
+    creando un espacio donde artistas puedan compartir su trabajo, conectar con el público
+    y crecer profesionalmente.
+  </p>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta">
+    <h2>¿Eres artista?</h2>
+    <p>Haz parte de nuestra comunidad y comparte tu talento con el mundo.</p>
+    <button class="btn btn-secondary">Sube tu portafolio</button>
+    <button class="btn btn-primary">Únete ahora</button>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog">
+  <h2>Noticias & Contenido</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://bogota.gov.co/sites/default/files/inline-images/festival-de-teatro-y-circo-37.jpg">
+      <div class="card-content">
+        <h3>Festival de Arte en Bogotá</h3>
+        <p>Descubre los eventos más importantes del mes.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2023-08/whatsapp-image-2023-08-28-at-4.11.04-pm.jpeg">
+      <div class="card-content">
+        <h3>Nuevo talento musical</h3>
+        <p>Conoce artistas emergentes que están marcando tendencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section>
+  <h2>Testimonios</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>"Gracias a esta plataforma pude mostrar mi arte al mundo."</p>
+      <strong>- Laura M.</strong>
+    </div>
+    <div class="testimonial">
+      <p>"Una comunidad increíble para artistas emergentes."</p>
+      <strong>- Andrés R.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Contacto</h3>
+      <p>info@artecolombiano.com</p>
+    </div>
+
+    <div>
+      <h3>Redes</h3>
+      <p>Instagram</p>
+      <p>Facebook</p>
+    </div>
+
+    <div>
+      <h3>Legal</h3>
+      <p>Privacidad</p>
+      <p>Términos</p>
+    </div>
+
+    <div>
+      <h3>Newsletter</h3>
+      <input type="email" placeholder="Tu correo">
+      <button class="btn btn-primary">Suscribirse</button>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
